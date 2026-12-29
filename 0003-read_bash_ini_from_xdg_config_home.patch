@@ -18,7 +18,7 @@ index c11809f0d..995dd5ee2 100644
      assure_single_instance(instance)
      # We need the Mopy dirs to initialize restore settings instance
 -    bash_ini_path, restore_ = u'bash.ini', None
-+    bash_ini_path, restore_ = os.path.join(os.getenv('XDG_CONFIG_HOME'), 'bash_default.ini'), None
++    bash_ini_path, restore_ = os.path.join(os.getenv('XDG_CONFIG_HOME'), 'bash.ini'), None
      # import barb, which does not import from bosh/bush
      from . import barb
      if opts.restore:
@@ -27,14 +27,14 @@ index ef4898c7a..74054f0dc 100644
 --- a/Mopy/bash/gen_ini.py
 +++ b/Mopy/bash/gen_ini.py
 @@ -24,7 +24,7 @@
- 
+
  __author__ = 'sibir'
- 
+
 -from os import path
 +from os import path, getenv
  from textwrap import fill
  from zlib import crc32
- 
+
 @@ -556,11 +556,12 @@ def _generate_default_bash_ini():
  def write_default_bash_ini():
      """Write bash_default.ini if missing or changed."""
@@ -51,6 +51,5 @@ index ef4898c7a..74054f0dc 100644
 -        with open('bash_default.ini', 'w') as f:
 +        with open(bash_ini_path, 'w') as f:
              f.write(default_bash_ini)
--- 
+--
 2.52.0
-
